@@ -1,120 +1,89 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import styles from './App.module.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [displayValue, setDisplayValue] = useState('0');
+  const [operator, setOperator] = useState(null);
+  const [firstNumber, setFirstNumber] = useState(null);
+  const [isResult, setIsResult] = useState('false')
+
+  const numbers = ['7','8','9','4','5','6','1','2','3','0']
+
+
+  const addNumber = (number) => { // добавляем на дисплей отображение
+    if(displayValue === '0'){
+      setDisplayValue(String(number))
+      setIsResult(false)
+    }else{
+      setDisplayValue(displayValue+number)
+    }
+  }
+  const clearNumber = () => { // кнопка сброса
+    setDisplayValue('0')
+    setFirstNumber(null) // сброс всего, чтобы на этапе С не сохранялись значения 
+    setOperator(null)
+    setIsResult(false)
+  }
+
+  const doCalculating = (op) => { // 1 число записываем, оператор записываем, дисплей обнуляем
+    setFirstNumber(parseFloat(displayValue));
+    setOperator(op);
+    setDisplayValue('0')
+    setIsResult(false)
+  }
+
+  const doResult = () => {
+  if (firstNumber !== null && operator) { // проверяем, есть ли данные
+    const secondNumber = parseFloat(displayValue)
+    let result = 0
+    
+    if (operator === '+') {
+      result = firstNumber + secondNumber
+
+    } else if (operator === '-') {
+      result = firstNumber - secondNumber
+
+    }
+    
+    setDisplayValue(String(result))
+    setFirstNumber(null)   // очищаем после вычисления
+    setOperator(null)     // очищаем после вычисления
+    setIsResult(true)
+  }
+}
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>MY NEW CALCULATOR</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className = {styles.calculator}>
+      <div className = {`${styles.display} ${isResult ? styles.result : ''}`}>
+        <input type="text" value={displayValue} readOnly />
+      </div>
+    
+      <div className={styles.buttons}>
+        {numbers.map((num)=> (<button key={num} onClick={() => addNumber(num)} >{num}</button>)
+        
+        )}
+{/* 
+        <button onClick={() => addNumber('7')}>7</button>
+        <button onClick={() => addNumber('8')}>8</button>
+        <button onClick={() => addNumber('9')}>9</button>
 
-      <div className="ticks"></div>
+        <button onClick={() => addNumber('4')}>4</button>
+        <button onClick={() => addNumber('5')}>5</button>
+        <button onClick={() => addNumber('6')}>6</button>
+      
+        <button onClick={() => addNumber('1')}>1</button>
+        <button onClick={() => addNumber('2')}>2</button>
+        <button onClick={() => addNumber('3')}>3</button>
+        <button onClick={() => addNumber('0')}>0</button> */}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <button onClick={clearNumber}>C</button>
+        <button id="result" onClick={doResult}>=</button>
+        <button onClick={() => doCalculating("+")}>+</button>
+        <button onClick={() => doCalculating("-")}>-</button>
+        
+    </div>
+  </div>
     </>
   )
 }

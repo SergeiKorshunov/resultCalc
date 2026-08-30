@@ -1,0 +1,54 @@
+/* Контейнер калькулятора */
+.calculator {
+  width: 300px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #1c1c1e;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Дисплей */
+.display input {
+  width: 100%;
+  padding: 15px;
+  font-size: 40px;
+  text-align: right;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  padding-right: 20px;
+}
+
+/* Сетка кнопок */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* Кнопки */
+button {
+  padding: 20px;
+  font-size: 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #333;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+.result {
+  background-color: #00ff88 !important;
+  color: #1a1a2e !important;
+  padding-right: 20px;
+}
+
+.result input {
+  color: #1a1a2e !important;
+}
